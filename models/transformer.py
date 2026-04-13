@@ -50,7 +50,9 @@ class Transformer(nn.Module):
         x = self.l1(x)
         x = self.embedding(x)
         for layer in self.layers:
-            x = layer(x)[0]
+            layer_out = layer(x)
+            # transformers<5 returns tuple, transformers>=5 can return a Tensor.
+            x = layer_out[0] if isinstance(layer_out, (tuple, list)) else layer_out
 
         x = torch.max(x, dim=1).values
         x = F.dropout(x, p=0.2)

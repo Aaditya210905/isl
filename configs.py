@@ -51,6 +51,9 @@ class TransformerConfig:
             num_hidden_layers=self.num_hidden_layers,
             max_position_embeddings=self.max_position_embeddings,
         )
+        # Newer transformers versions expect an explicit attention implementation.
+        if getattr(self.model_config, "_attn_implementation", None) is None:
+            self.model_config._attn_implementation = "eager"
 
 
 @dataclass
